@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import PropertyCard from './PropertyCard.jsx'
 import { ArrowLeft, ArrowRight } from './icons.jsx'
 
+const rtlOf = (element) =>
+  element ? window.getComputedStyle(element).direction === 'rtl' : false
+
 export default function FeaturedRail({ properties }) {
   const railRef = useRef(null)
   const drag = useRef({ active: false, startX: 0, startLeft: 0, moved: 0 })
@@ -10,9 +13,12 @@ export default function FeaturedRail({ properties }) {
   const updateEdges = useCallback(() => {
     const rail = railRef.current
     if (!rail) return
+    // In RTL the scroll origin sits at the right edge and scrollLeft runs
+    // negative, so compare magnitudes.
+    const offset = Math.abs(rail.scrollLeft)
     setEdges({
-      start: rail.scrollLeft <= 4,
-      end: rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 4,
+      start: offset <= 4,
+      end: offset + rail.clientWidth >= rail.scrollWidth - 4,
     })
   }, [])
 
@@ -27,7 +33,8 @@ export default function FeaturedRail({ properties }) {
     if (!rail) return
     const card = rail.querySelector('.property-card')
     const distance = card ? card.offsetWidth + 22 : rail.clientWidth * 0.8
-    rail.scrollBy({ left: direction * distance, behavior: 'smooth' })
+    const sign = rtlOf(rail) ? -1 : 1
+    rail.scrollBy({ left: direction * distance * sign, behavior: 'smooth' })
   }
 
   const onPointerDown = (event) => {
@@ -45,7 +52,7 @@ export default function FeaturedRail({ properties }) {
     if (!rail) return
     const delta = event.clientX - drag.current.startX
     drag.current.moved = Math.max(drag.current.moved, Math.abs(delta))
-    rail.scrollLeft = drag.current.startLeft - delta
+    rail.scrollLeft = drag.current.startLeft + (rtlOf(rail) ? delta : -delta)
   }
 
   const endDrag = (event) => {
@@ -67,13 +74,14 @@ export default function FeaturedRail({ properties }) {
   }
 
   const onKeyDown = (event) => {
+    const rtl = rtlOf(railRef.current)
     if (event.key === 'ArrowRight') {
       event.preventDefault()
-      step(1)
+      step(rtl ? -1 : 1)
     }
     if (event.key === 'ArrowLeft') {
       event.preventDefault()
-      step(-1)
+      step(rtl ? 1 : -1)
     }
   }
 
@@ -83,7 +91,7 @@ export default function FeaturedRail({ properties }) {
         ref={railRef}
         className="featured__rail"
         role="region"
-        aria-label="Featured properties carousel"
+        aria-label="چرخ‌فلک املاک منتخب"
         tabIndex={0}
         onScroll={updateEdges}
         onPointerDown={onPointerDown}
@@ -105,7 +113,7 @@ export default function FeaturedRail({ properties }) {
           className="icon-btn icon-btn--on-dark"
           onClick={() => step(-1)}
           disabled={edges.start}
-          aria-label="Previous properties"
+          aria-label="املاک قبلی"
         >
           <ArrowLeft size={17} />
         </button>
@@ -114,7 +122,7 @@ export default function FeaturedRail({ properties }) {
           className="icon-btn icon-btn--on-dark"
           onClick={() => step(1)}
           disabled={edges.end}
-          aria-label="Next properties"
+          aria-label="املاک بعدی"
         >
           <ArrowRight size={17} />
         </button>

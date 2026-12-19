@@ -17,11 +17,11 @@ export default function Team() {
           />
         </div>
         <div className="container page-hero__inner">
-          <p className="eyebrow">Our Team</p>
-          <h1 className="page-hero__title">Four advisors, one standard</h1>
+          <p className="eyebrow">تیم ما</p>
+          <h1 className="page-hero__title">چهار مشاور، یک معیار</h1>
           <p className="page-hero__lead">
-            Small by design. Every client works directly with a senior advisor who has seen the
-            property, met the owner and read the title.
+            عمداً کوچک. هر مشتری مستقیماً با یک مشاور ارشد کار می‌کند که ملک را دیده، با مالک
+            دیدار کرده و سند را خوانده است.
           </p>
         </div>
       </div>
@@ -42,15 +42,14 @@ export default function Team() {
             <Building size={30} />
           </div>
           <div className="cta-band__text">
-            <h2 className="cta-band__title">Speak with the right advisor</h2>
+            <h2 className="cta-band__title">با مشاور درست صحبت کنید</h2>
             <p className="cta-band__lead">
-              Tell us what you are looking for and we will introduce you to the specialist who
-              knows that market.
+              بگویید به دنبال چه هستید تا شما را به متخصصی معرفی کنیم که آن بازار را می‌شناسد.
             </p>
           </div>
           <div className="cta-band__action">
             <Link to="/contact" className="btn btn--dark">
-              Get in Touch <ArrowRight size={15} />
+              تماس بگیرید <ArrowRight size={15} />
             </Link>
           </div>
         </div>

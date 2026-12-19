@@ -31,6 +31,12 @@ volume on container start (`npm install --no-package-lock`), so after editing
 
 ## Notes
 
+- The interface is Persian and the document is `dir="rtl"` (`index.html`).
+  Copy belongs in Persian, numbers go through `src/utils/fa.js` for Persian
+  digits, and `base.css` resets `letter-spacing` globally — Arabic-script
+  letters join, so tracking breaks words apart. Directional icons use
+  `.icon-arrow` and are mirrored in the same stylesheet; directional CSS is
+  written with logical properties (`inset-inline-*`, `padding-inline-*`).
 - Favourites live in `localStorage` under `horizon:favorites`, managed by
   `FavoritesProvider`.
 - The contact and viewing forms validate and confirm **client-side only** —

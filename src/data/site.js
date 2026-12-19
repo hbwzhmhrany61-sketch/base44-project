@@ -1,141 +1,141 @@
 export const NAV_LINKS = [
-  { label: 'Home', to: '/' },
-  { label: 'Properties', to: '/properties' },
-  { label: 'About Us', to: '/about' },
-  { label: 'Services', to: '/services' },
-  { label: 'Team', to: '/team' },
-  { label: 'Contact', to: '/contact' },
+  { label: 'خانه', to: '/' },
+  { label: 'املاک', to: '/properties' },
+  { label: 'درباره ما', to: '/about' },
+  { label: 'خدمات', to: '/services' },
+  { label: 'تیم', to: '/team' },
+  { label: 'تماس', to: '/contact' },
 ]
 
 export const CONTACT = {
-  phone: '(555) 246-7890',
-  phoneHref: 'tel:+15552467890',
+  phone: '۰۲۱ ۲۲۹۰ ۴۵۶۷',
+  phoneHref: 'tel:+982122904567',
   email: 'hello@horizonproperties.com',
-  address: '2100 Canyon Ridge Avenue, Austin, TX 78701',
-  hours: 'Monday – Friday, 9:00 – 18:00',
+  address: 'تهران، خیابان ولیعصر، برج نگین، طبقه ۱۲',
+  hours: 'شنبه تا چهارشنبه، ۹:۰۰ تا ۱۸:۰۰',
 }
 
 export const TRUST = [
-  { icon: 'diamond', title: 'Premium Properties', text: 'Curated architectural homes' },
-  { icon: 'shield', title: 'Trusted & Secure', text: 'Verified ownership & escrow' },
-  { icon: 'support', title: 'Dedicated Support', text: 'One advisor, start to finish' },
-  { icon: 'globe', title: 'Global Investments', text: 'Prime markets worldwide' },
+  { icon: 'diamond', title: 'املاک ممتاز', text: 'خانه‌های معماری‌شده و منتخب' },
+  { icon: 'shield', title: 'امن و مطمئن', text: 'احراز مالکیت و پرداخت امانی' },
+  { icon: 'support', title: 'پشتیبانی اختصاصی', text: 'یک مشاور، از آغاز تا پایان' },
+  { icon: 'globe', title: 'سرمایه‌گذاری جهانی', text: 'بازارهای ممتاز در سراسر جهان' },
 ]
 
 export const SERVICES = [
   {
     id: 'luxury-home-sales',
-    n: '01',
-    title: 'Luxury Home Sales',
-    text: 'Discreet representation for buyers and sellers of architecturally significant homes, from first viewing to closing.',
+    n: '۰۱',
+    title: 'فروش خانه‌های لوکس',
+    text: 'نمایندگی محرمانه برای خریداران و فروشندگان خانه‌های شاخص معماری، از نخستین بازدید تا امضای قرارداد.',
   },
   {
     id: 'property-investment',
-    n: '02',
-    title: 'Property Investment',
-    text: 'Yield-focused acquisition strategy across prime residential markets, modelled on real data rather than speculation.',
+    n: '۰۲',
+    title: 'سرمایه‌گذاری در املاک',
+    text: 'راهبرد خرید بازدهی‌محور در بازارهای مسکونی ممتاز، مبتنی بر داده‌های واقعی و نه گمانه‌زنی.',
   },
   {
     id: 'property-marketing',
-    n: '03',
-    title: 'Property Marketing',
-    text: 'Editorial photography, film and targeted campaigns that present a home the way it deserves to be seen.',
+    n: '۰۳',
+    title: 'بازاریابی املاک',
+    text: 'عکاسی ادیتوریال، فیلم و کمپین‌های هدفمند که خانه را آن‌گونه که شایسته است نشان می‌دهد.',
   },
   {
     id: 'real-estate-advisory',
-    n: '04',
-    title: 'Real Estate Advisory',
-    text: 'Independent counsel on portfolio structure, timing and the tax and legal questions that come with them.',
+    n: '۰۴',
+    title: 'مشاوره املاک',
+    text: 'مشاوره مستقل درباره ساختار سبد دارایی، زمان‌بندی و پرسش‌های مالیاتی و حقوقی مرتبط با آن.',
   },
   {
     id: 'property-valuation',
-    n: '05',
-    title: 'Property Valuation',
-    text: 'Considered, evidence-based valuations for lenders, estates and owners preparing to move.',
+    n: '۰۵',
+    title: 'ارزیابی ملک',
+    text: 'ارزیابی‌های مستند و سنجیده برای بانک‌ها، املاک موروثی و مالکانی که قصد جابه‌جایی دارند.',
   },
   {
     id: 'relocation-services',
-    n: '06',
-    title: 'Relocation Services',
-    text: 'Neighbourhood guidance, school research and household logistics for clients arriving from overseas.',
+    n: '۰۶',
+    title: 'خدمات اسکان',
+    text: 'راهنمایی محله، بررسی مدارس و امور خانوار برای مشتریانی که از خارج از کشور بازمی‌گردند.',
   },
 ]
 
 export const TEAM = [
   {
     slug: 'daniel-morgan',
-    name: 'Daniel Morgan',
-    role: 'Managing Director',
+    name: 'دانیال مرادی',
+    role: 'مدیرعامل',
     image: null,
-    phone: '(555) 246-7890',
+    phone: '۰۲۱ ۲۲۹۰ ۴۵۶۷',
     email: 'daniel@horizonproperties.com',
-    bio: 'Two decades advising private clients on architectural property, with a focus on waterfront and estate transactions.',
+    bio: 'دو دهه مشاوره به مشتریان خصوصی در حوزه املاک شاخص معماری، با تمرکز بر معاملات ساحلی و عمارت‌ها.',
   },
   {
     slug: 'olivia-carter',
-    name: 'Olivia Carter',
-    role: 'Luxury Property Advisor',
+    name: 'الهام رستمی',
+    role: 'مشاور املاک لوکس',
     image: null,
-    phone: '(555) 246-7891',
+    phone: '۰۲۱ ۲۲۹۰ ۴۵۶۸',
     email: 'olivia@horizonproperties.com',
-    bio: 'Specialises in design-led homes across California, pairing clients with architecture that holds its value.',
+    bio: 'متخصص خانه‌های طراح‌محور؛ مشتریان را با معماری‌ای همراه می‌کند که ارزشش را حفظ می‌کند.',
   },
   {
     slug: 'james-wilson',
-    name: 'James Wilson',
-    role: 'Investment Consultant',
+    name: 'کامران نیک‌زاد',
+    role: 'مشاور سرمایه‌گذاری',
     image: null,
-    phone: '(555) 246-7892',
+    phone: '۰۲۱ ۲۲۹۰ ۴۵۶۹',
     email: 'james@horizonproperties.com',
-    bio: 'Builds residential investment portfolios for families and funds, from single assets to multi-market holdings.',
+    bio: 'سبدهای سرمایه‌گذاری مسکونی برای خانواده‌ها و صندوق‌ها می‌سازد؛ از یک دارایی تا دارایی‌های چندبازاری.',
   },
   {
     slug: 'sophia-bennett',
-    name: 'Sophia Bennett',
-    role: 'Senior Property Specialist',
+    name: 'سارا بهرامی',
+    role: 'کارشناس ارشد املاک',
     image: null,
-    phone: '(555) 246-7893',
+    phone: '۰۲۱ ۲۲۹۰ ۴۵۷۰',
     email: 'sophia@horizonproperties.com',
-    bio: 'Guides relocating clients through every detail of a move, from neighbourhood research to final handover.',
+    bio: 'مشتریان در حال جابه‌جایی را از بررسی محله تا تحویل نهایی خانه همراهی می‌کند.',
   },
 ]
 
 export const getAgent = (slug) => TEAM.find((member) => member.slug === slug) ?? TEAM[0]
 
 export const STATS = [
-  { value: '20+', label: 'Years of Excellence' },
-  { value: '10K+', label: 'Happy Clients' },
-  { value: '50+', label: 'Global Locations' },
+  { value: '۲۰+', label: 'سال تجربه' },
+  { value: '۱۰ هزار+', label: 'مشتری راضی' },
+  { value: '۵۰+', label: 'موقعیت جهانی' },
 ]
 
 export const VALUES = [
   {
     icon: 'compass',
-    title: 'Considered Curation',
-    text: 'We list a fraction of the homes we are offered. Every property is chosen for architecture, position and lasting value.',
+    title: 'گزینش سنجیده',
+    text: 'تنها بخشی از خانه‌هایی را که به ما پیشنهاد می‌شود فهرست می‌کنیم. هر ملک برای معماری، موقعیت و ارزش پایدارش انتخاب می‌شود.',
   },
   {
     icon: 'shield',
-    title: 'Absolute Transparency',
-    text: 'Clear pricing, documented history and honest counsel — including when the honest answer is to wait.',
+    title: 'شفافیت کامل',
+    text: 'قیمت روشن، سابقه مستند و مشاوره صادقانه — حتی وقتی پاسخ صادقانه صبر کردن است.',
   },
   {
     icon: 'key',
-    title: 'Lifetime Stewardship',
-    text: 'Our relationship begins at handover. Renovation, leasing and resale advice stay with you for as long as you own.',
+    title: 'همراهی مادام‌العمر',
+    text: 'رابطه ما از لحظه تحویل آغاز می‌شود. مشاوره بازسازی، اجاره و فروش تا زمانی که مالک هستید با شما می‌ماند.',
   },
 ]
 
 export const PROCESS = [
-  { n: '01', title: 'Consultation', text: 'A private conversation about what you want the property to do for you.' },
-  { n: '02', title: 'Curated Shortlist', text: 'A short, deliberate list of homes — on and off market — that genuinely fit.' },
-  { n: '03', title: 'Private Viewings', text: 'Unhurried access, arranged around your schedule and discretion.' },
-  { n: '04', title: 'Closing & Beyond', text: 'Negotiation, due diligence and a steady hand through completion.' },
+  { n: '۰۱', title: 'مشاوره', text: 'گفت‌وگویی خصوصی درباره اینکه ملک چه کاری باید برای شما انجام دهد.' },
+  { n: '۰۲', title: 'فهرست منتخب', text: 'فهرستی کوتاه و سنجیده از خانه‌ها — در بازار و خارج از بازار — که واقعاً مناسب‌اند.' },
+  { n: '۰۳', title: 'بازدید خصوصی', text: 'دسترسی بی‌شتاب، هماهنگ با برنامه و محرمانگی شما.' },
+  { n: '۰۴', title: 'نهایی‌سازی و پس از آن', text: 'مذاکره، بررسی‌های قانونی و همراهی مطمئن تا پایان معامله.' },
 ]
 
 export const SOCIALS = [
-  { label: 'Instagram', icon: 'instagram', href: 'https://instagram.com' },
-  { label: 'LinkedIn', icon: 'linkedin', href: 'https://linkedin.com' },
-  { label: 'Facebook', icon: 'facebook', href: 'https://facebook.com' },
-  { label: 'X', icon: 'x', href: 'https://x.com' },
+  { label: 'اینستاگرام', icon: 'instagram', href: 'https://instagram.com' },
+  { label: 'لینکدین', icon: 'linkedin', href: 'https://linkedin.com' },
+  { label: 'فیسبوک', icon: 'facebook', href: 'https://facebook.com' },
+  { label: 'ایکس', icon: 'x', href: 'https://x.com' },
 ]

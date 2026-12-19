@@ -13,7 +13,7 @@ export default function TeamCard({ member, index = 0 }) {
         {member.image ? (
           <img
             src={member.image}
-            alt={`${member.name}, ${member.role}`}
+            alt={`${member.name}، ${member.role}`}
             width="480"
             height="600"
             loading="lazy"
@@ -22,22 +22,22 @@ export default function TeamCard({ member, index = 0 }) {
         ) : (
           <div className="member__monogram">
             <span aria-hidden="true">{initials}</span>
-            <span className="sr-only">{`${member.name}, ${member.role}`}</span>
+            <span className="sr-only">{`${member.name}، ${member.role}`}</span>
           </div>
         )}
 
         <div className="member__links">
-          <a href={`mailto:${member.email}`} aria-label={`Email ${member.name}`}>
+          <a href={`mailto:${member.email}`} aria-label={`ایمیل ${member.name}`}>
             <Mail size={15} />
           </a>
-          <a href={telHref} aria-label={`Call ${member.name}`}>
+          <a href={telHref} aria-label={`تماس با ${member.name}`}>
             <Phone size={15} />
           </a>
           <a
             href="https://linkedin.com"
             target="_blank"
             rel="noreferrer noopener"
-            aria-label={`${member.name} on LinkedIn`}
+            aria-label={`${member.name} در لینکدین`}
           >
             <Linkedin size={15} />
           </a>

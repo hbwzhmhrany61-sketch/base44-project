@@ -3,7 +3,7 @@ import { Check } from './icons.jsx'
 
 const EMPTY = { name: '', email: '', phone: '', message: '', date: '', time: '' }
 
-const TIME_SLOTS = ['09:00', '11:00', '13:00', '15:00', '17:00']
+const TIME_SLOTS = ['۰۹:۰۰', '۱۱:۰۰', '۱۳:۰۰', '۱۵:۰۰', '۱۷:۰۰']
 
 export default function InquiryForm({ mode = 'contact', subject, compact = false }) {
   const [values, setValues] = useState(EMPTY)
@@ -18,13 +18,13 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
 
   const validate = () => {
     const next = {}
-    if (!values.name.trim()) next.name = 'Please enter your name.'
+    if (!values.name.trim()) next.name = 'لطفاً نام خود را وارد کنید.'
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(values.email.trim())) {
-      next.email = 'Please enter a valid email address.'
+      next.email = 'لطفاً یک ایمیل معتبر وارد کنید.'
     }
     if (mode === 'viewing') {
-      if (!values.date) next.date = 'Choose a preferred date.'
-      if (!values.time) next.time = 'Choose a preferred time.'
+      if (!values.date) next.date = 'تاریخ موردنظر را انتخاب کنید.'
+      if (!values.time) next.time = 'ساعت موردنظر را انتخاب کنید.'
     }
     return next
   }
@@ -41,11 +41,11 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
     return (
       <div className="form-success" role="status">
         <Check size={22} />
-        <h4>{mode === 'viewing' ? 'Viewing requested' : 'Thank you — message received'}</h4>
+        <h4>{mode === 'viewing' ? 'درخواست بازدید ثبت شد' : 'سپاسگزاریم — پیام شما رسید'}</h4>
         <p>
           {mode === 'viewing'
-            ? `We will confirm your viewing of ${subject ?? 'this property'} within one business day.`
-            : 'One of our advisors will be in touch within one business day.'}
+            ? `بازدید شما از ${subject ?? 'این ملک'} را ظرف یک روز کاری تأیید می‌کنیم.`
+            : 'یکی از مشاوران ما ظرف یک روز کاری با شما تماس می‌گیرد.'}
         </p>
         <button
           type="button"
@@ -55,7 +55,7 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
             setSent(false)
           }}
         >
-          Send another {mode === 'viewing' ? 'request' : 'message'}
+          ارسال {mode === 'viewing' ? 'درخواست' : 'پیام'} دیگر
         </button>
       </div>
     )
@@ -65,7 +65,7 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
     <form className="form" onSubmit={onSubmit} noValidate>
       <div className="form__row">
         <div className="form__field">
-          <label htmlFor={`${mode}-name`}>Full name</label>
+          <label htmlFor={`${mode}-name`}>نام و نام خانوادگی</label>
           <input
             id={`${mode}-name`}
             type="text"
@@ -83,10 +83,11 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
         </div>
 
         <div className="form__field">
-          <label htmlFor={`${mode}-email`}>Email</label>
+          <label htmlFor={`${mode}-email`}>ایمیل</label>
           <input
             id={`${mode}-email`}
             type="email"
+            dir="ltr"
             autoComplete="email"
             value={values.email}
             onChange={update('email')}
@@ -102,10 +103,11 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
       </div>
 
       <div className="form__field">
-        <label htmlFor={`${mode}-phone`}>Phone (optional)</label>
+        <label htmlFor={`${mode}-phone`}>تلفن (اختیاری)</label>
         <input
           id={`${mode}-phone`}
           type="tel"
+          dir="ltr"
           autoComplete="tel"
           value={values.phone}
           onChange={update('phone')}
@@ -115,7 +117,7 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
       {mode === 'viewing' && (
         <div className="form__row">
           <div className="form__field">
-            <label htmlFor="viewing-date">Preferred date</label>
+            <label htmlFor="viewing-date">تاریخ موردنظر</label>
             <input
               id="viewing-date"
               type="date"
@@ -132,7 +134,7 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
           </div>
 
           <div className="form__field">
-            <label htmlFor="viewing-time">Preferred time</label>
+            <label htmlFor="viewing-time">ساعت موردنظر</label>
             <select
               id="viewing-time"
               value={values.time}
@@ -140,7 +142,7 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
               aria-invalid={Boolean(errors.time)}
               aria-describedby={errors.time ? 'viewing-time-error' : undefined}
             >
-              <option value="">Select a time</option>
+              <option value="">انتخاب ساعت</option>
               {TIME_SLOTS.map((slot) => (
                 <option key={slot} value={slot}>
                   {slot}
@@ -158,7 +160,7 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
 
       <div className="form__field">
         <label htmlFor={`${mode}-message`}>
-          {mode === 'viewing' ? 'Anything we should know?' : 'Message'}
+          {mode === 'viewing' ? 'نکته‌ای هست که باید بدانیم؟' : 'پیام'}
         </label>
         <textarea
           id={`${mode}-message`}
@@ -166,20 +168,20 @@ export default function InquiryForm({ mode = 'contact', subject, compact = false
           onChange={update('message')}
           placeholder={
             mode === 'viewing'
-              ? 'Access notes, questions about the property…'
-              : 'Tell us what you are looking for.'
+              ? 'توضیح دسترسی، پرسش درباره ملک…'
+              : 'بگویید به دنبال چه هستید.'
           }
         />
       </div>
 
       <button type="submit" className="btn btn--dark btn--block">
-        {mode === 'viewing' ? 'Request viewing' : 'Send message'}
+        {mode === 'viewing' ? 'درخواست بازدید' : 'ارسال پیام'}
       </button>
 
       {!compact && (
         <p className="form__note">
-          By sending this enquiry you agree to be contacted about this request. We never share
-          your details.
+          با ارسال این درخواست موافقت می‌کنید درباره آن با شما تماس گرفته شود. اطلاعات شما هرگز
+          با کسی به اشتراک گذاشته نمی‌شود.
         </p>
       )}
     </form>

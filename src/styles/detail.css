@@ -127,7 +127,7 @@
 
 .gallery__more {
   position: absolute;
-  right: 16px;
+  inset-inline-end: 16px;
   bottom: 16px;
   display: inline-flex;
   align-items: center;
@@ -183,8 +183,8 @@
 }
 
 .spec + .spec {
-  padding-left: 12px;
-  border-left: 1px solid var(--line-soft);
+  padding-inline-start: 12px;
+  border-inline-start: 1px solid var(--line-soft);
 }
 
 .spec svg {
@@ -474,11 +474,11 @@
 }
 
 .lightbox__nav--prev {
-  left: clamp(8px, 2vw, 24px);
+  inset-inline-start: clamp(8px, 2vw, 24px);
 }
 
 .lightbox__nav--next {
-  right: clamp(8px, 2vw, 24px);
+  inset-inline-end: clamp(8px, 2vw, 24px);
 }
 
 .lightbox__strip {
@@ -532,8 +532,7 @@
 .mobile-bar {
   display: none;
   position: fixed;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   z-index: 90;
   align-items: center;
@@ -626,8 +625,8 @@
   }
 
   .spec:nth-child(3) {
-    border-left: 0;
-    padding-left: 0;
+    border-inline-start: 0;
+    padding-inline-start: 0;
   }
 }
 

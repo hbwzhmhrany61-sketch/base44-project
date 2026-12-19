@@ -25,7 +25,7 @@ export default function Hero() {
               if the video fails, the original still hero takes over. */}
           <img
             src={failed ? FALLBACK_SRC : POSTER_SRC}
-            alt="Modern luxury home interior at dusk"
+            alt="فضای داخلی یک خانه لوکس مدرن در غروب"
             width="624"
             height="1024"
             fetchpriority="high"
@@ -49,22 +49,22 @@ export default function Hero() {
 
         <div className="hero__inner">
           <div className="hero__text" ref={textRef}>
-            <p className="eyebrow hero__eyebrow">Luxury Real Estate</p>
+            <p className="eyebrow hero__eyebrow">املاک لوکس</p>
             <h1 className="hero__title" id="hero-title">
-              Discover Exceptional
+              خانه‌های استثنایی
               <br />
-              Homes &amp; Investments
+              و سرمایه‌گذاری هوشمند
             </h1>
             <p className="hero__lead">
-              Premium properties in prime locations. Find your dream home or the perfect
-              investment with confidence.
+              املاک ممتاز در بهترین موقعیت‌ها. خانه رؤیایی‌تان یا سرمایه‌گذاری مطمئن را با
+              اطمینان پیدا کنید.
             </p>
             <div className="hero__actions">
               <Link to="/properties" className="btn btn--light">
-                Explore Properties <ArrowRight size={15} />
+                مشاهده املاک <ArrowRight size={15} />
               </Link>
               <Link to="/contact" className="btn btn--ghost">
-                Speak to an advisor
+                مشاوره با کارشناس
               </Link>
             </div>
           </div>
@@ -72,15 +72,12 @@ export default function Hero() {
 
         {!still && (
           <div className="hero__foot">
-            <p
-              className={`hero__status${ready ? '' : ' is-visible'}`}
-              role="status"
-            >
-              Preparing the tour
+            <p className={`hero__status${ready ? '' : ' is-visible'}`} role="status">
+              در حال آماده‌سازی تور
               <span className="hero__status-line" aria-hidden="true" />
             </p>
             <p className="hero__cue" ref={cueRef} aria-hidden="true">
-              <span>Scroll to explore</span>
+              <span>برای گشت‌وگذار اسکرول کنید</span>
               <span className="hero__cue-track">
                 <span />
               </span>

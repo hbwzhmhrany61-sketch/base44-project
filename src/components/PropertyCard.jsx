@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useFavorites } from '../context/FavoritesContext.jsx'
+import { fa } from '../utils/fa.js'
 import { Bath, Bed, Area, Heart, Pin } from './icons.jsx'
 
 export default function PropertyCard({ property, variant = 'dark', index = 0 }) {
@@ -14,11 +15,11 @@ export default function PropertyCard({ property, variant = 'dark', index = 0 }) 
       <Link
         to={`/properties/${property.slug}`}
         className="property-card__media"
-        aria-label={`View ${property.name}`}
+        aria-label={`مشاهده ${property.name}`}
       >
         <img
           src={property.image}
-          alt={`${property.name} in ${property.location}`}
+          alt={`${property.name} در ${property.location}`}
           width="800"
           height="600"
           loading="lazy"
@@ -31,7 +32,7 @@ export default function PropertyCard({ property, variant = 'dark', index = 0 }) 
         type="button"
         className="property-card__fav"
         aria-pressed={saved}
-        aria-label={saved ? `Remove ${property.name} from saved` : `Save ${property.name}`}
+        aria-label={saved ? `حذف ${property.name} از ذخیره‌ها` : `ذخیره ${property.name}`}
         onClick={() => toggle(property.id)}
       >
         <Heart size={17} filled={saved} />
@@ -48,13 +49,13 @@ export default function PropertyCard({ property, variant = 'dark', index = 0 }) 
         </p>
         <div className="property-card__meta">
           <span>
-            <Bed size={14} /> {property.beds} Beds
+            <Bed size={14} /> {fa(property.beds)} خواب
           </span>
           <span>
-            <Bath size={14} /> {property.baths} Baths
+            <Bath size={14} /> {fa(property.baths)} سرویس
           </span>
           <span>
-            <Area size={14} /> {property.sqft.toLocaleString('en-US')} Sq Ft
+            <Area size={14} /> {fa(property.sqft)} فوت مربع
           </span>
         </div>
       </div>

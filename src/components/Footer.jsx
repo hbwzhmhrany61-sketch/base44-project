@@ -22,9 +22,8 @@ export default function Footer() {
           <div className="footer__brand">
             <Logo large />
             <p className="footer__desc">
-              Horizon Properties curates exceptional architectural homes and investment
-              properties in prime locations — with the discretion and care a significant
-              purchase deserves.
+              هورایزن خانه‌های شاخص معماری و املاک سرمایه‌گذاری را در بهترین موقعیت‌ها گزینش
+              می‌کند — با همان محرمانگی و دقتی که یک خرید مهم شایسته آن است.
             </p>
             <div className="footer__socials">
               {SOCIALS.map((social) => {
@@ -45,7 +44,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="footer__heading">Explore</h2>
+            <h2 className="footer__heading">کاوش</h2>
             <ul className="footer__list">
               {NAV_LINKS.map((link) => (
                 <li key={link.to}>
@@ -56,7 +55,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h2 className="footer__heading">Contact</h2>
+            <h2 className="footer__heading">تماس</h2>
             <ul className="footer__list footer__contact">
               <li>
                 <Phone size={15} />
@@ -64,7 +63,9 @@ export default function Footer() {
               </li>
               <li>
                 <Mail size={15} />
-                <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                <a href={`mailto:${CONTACT.email}`} dir="ltr">
+                  {CONTACT.email}
+                </a>
               </li>
               <li>
                 <Pin size={15} />
@@ -74,36 +75,37 @@ export default function Footer() {
           </div>
 
           <div className="footer__newsletter">
-            <h2 className="footer__heading">Stay Updated</h2>
+            <h2 className="footer__heading">در جریان باشید</h2>
             <p className="footer__desc">
-              New listings, market notes and private previews — a considered email, once a
-              month.
+              فهرست‌های تازه، یادداشت‌های بازار و پیش‌نمایش‌های خصوصی — یک ایمیل سنجیده، ماهی
+              یک بار.
             </p>
             <form className="footer__form" onSubmit={onSubmit}>
               <label className="sr-only" htmlFor="newsletter-email">
-                Email address
+                نشانی ایمیل
               </label>
               <input
                 id="newsletter-email"
                 type="email"
+                dir="ltr"
                 value={email}
                 onChange={(event) => setEmail(event.target.value)}
-                placeholder="Your email address"
+                placeholder="نشانی ایمیل شما"
                 required
               />
-              <button type="submit">Subscribe</button>
+              <button type="submit">عضویت</button>
             </form>
             <p className={`footer__note${sent ? ' footer__note--ok' : ''}`} role="status">
               {sent
-                ? 'Thank you — you are on the list.'
-                : 'We send one considered update each month. Unsubscribe anytime.'}
+                ? 'سپاسگزاریم — در فهرست ما هستید.'
+                : 'ماهی یک به‌روزرسانی سنجیده می‌فرستیم. هر زمان بخواهید لغو کنید.'}
             </p>
           </div>
         </div>
 
         <div className="footer__bottom">
-          <p>© {new Date().getFullYear()} Horizon Properties. All rights reserved.</p>
-          <p className="footer__tagline">Live. Invest. Belong.</p>
+          <p>© {new Date().getFullYear().toLocaleString('fa-IR', { useGrouping: false })} هورایزن. تمامی حقوق محفوظ است.</p>
+          <p className="footer__tagline">زندگی. سرمایه‌گذاری. تعلق.</p>
         </div>
       </div>
     </footer>

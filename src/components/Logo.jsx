@@ -28,12 +28,12 @@ export default function Logo({ to = '/', large = false, dark = false }) {
     <Link
       to={to}
       className={`brand${large ? ' brand--lg' : ''}${dark ? ' brand--dark' : ''}`}
-      aria-label="Horizon Properties — home"
+      aria-label="هورایزن — خانه"
     >
       <BrandMark size={large ? 36 : 28} />
       <span className="brand__text">
-        <span className="brand__name">HORIZON</span>
-        <span className="brand__sub">Properties</span>
+        <span className="brand__name">هورایزن</span>
+        <span className="brand__sub">املاک</span>
       </span>
     </Link>
   )

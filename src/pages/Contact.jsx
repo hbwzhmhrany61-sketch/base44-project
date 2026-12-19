@@ -16,11 +16,11 @@ export default function Contact() {
           />
         </div>
         <div className="container page-hero__inner">
-          <p className="eyebrow">Contact</p>
-          <h1 className="page-hero__title">Let’s find the right home</h1>
+          <p className="eyebrow">تماس</p>
+          <h1 className="page-hero__title">خانه درست را با هم پیدا کنیم</h1>
           <p className="page-hero__lead">
-            Tell us what you are looking for — a first home, a second, or a portfolio. We reply
-            within one business day.
+            بگویید به دنبال چه هستید — خانه اول، خانه دوم یا یک سبد سرمایه‌گذاری. ظرف یک روز
+            کاری پاسخ می‌دهیم.
           </p>
         </div>
       </div>
@@ -30,49 +30,51 @@ export default function Contact() {
           <div className="contact-card">
             <div>
               <h2 className="section-title" style={{ fontSize: 'clamp(1.7rem, 2.6vw, 2.2rem)' }}>
-                Send an enquiry
+                ارسال درخواست
               </h2>
               <p className="section-lead" style={{ marginTop: 10 }}>
-                Every message is read by an advisor, not a queue.
+                هر پیام را یک مشاور می‌خواند، نه یک صف.
               </p>
             </div>
             <InquiryForm mode="contact" />
           </div>
 
           <aside className="contact-aside">
-            <h3>Horizon Properties</h3>
+            <h3>هورایزن</h3>
             <ul className="contact-list" style={{ color: 'inherit' }}>
               <li style={{ color: 'var(--ivory)' }}>
                 <Phone size={16} />
                 <div>
-                  <span>Telephone</span>
+                  <span>تلفن</span>
                   <a href={CONTACT.phoneHref}>{CONTACT.phone}</a>
                 </div>
               </li>
               <li style={{ color: 'var(--ivory)' }}>
                 <Mail size={16} />
                 <div>
-                  <span>Email</span>
-                  <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+                  <span>ایمیل</span>
+                  <a href={`mailto:${CONTACT.email}`} dir="ltr">
+                    {CONTACT.email}
+                  </a>
                 </div>
               </li>
               <li style={{ color: 'var(--ivory)' }}>
                 <Pin size={16} />
                 <div>
-                  <span>Office</span>
+                  <span>دفتر</span>
                   {CONTACT.address}
                 </div>
               </li>
             </ul>
 
             <p>
-              Private appointments are available outside office hours by arrangement. {CONTACT.hours}.
+              قرارهای خصوصی خارج از ساعت کاری با هماهنگی امکان‌پذیر است. {CONTACT.hours}.
             </p>
 
             <div className="contact-aside__media">
               <img
                 src="/images/about-main.jpg"
-                alt="Horizon Properties office surroundings"
+                alt="فضای اطراف دفتر هورایزن"
                 width="800"
                 height="500"
                 loading="lazy"

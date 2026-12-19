@@ -35,7 +35,7 @@ export default function Modal({ open, onClose, title, lead, children }) {
           type="button"
           className="modal__close"
           onClick={onClose}
-          aria-label="Close dialog"
+          aria-label="بستن پنجره"
         >
           <Close size={18} />
         </button>

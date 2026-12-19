@@ -16,11 +16,11 @@ export default function Services() {
           />
         </div>
         <div className="container page-hero__inner">
-          <p className="eyebrow">Our Services</p>
-          <h1 className="page-hero__title">Advisory, from search to stewardship</h1>
+          <p className="eyebrow">خدمات ما</p>
+          <h1 className="page-hero__title">مشاوره، از جست‌وجو تا نگهداری</h1>
           <p className="page-hero__lead">
-            Six disciplines, one relationship. Whether you are buying a first home or
-            restructuring a portfolio, the same advisor stays with you.
+            شش تخصص، یک رابطه. چه نخستین خانه را می‌خرید و چه سبد دارایی‌تان را بازآرایی
+            می‌کنید، همان مشاور با شما می‌ماند.
           </p>
         </div>
       </div>
@@ -43,8 +43,8 @@ export default function Services() {
         <div className="container">
           <div className="section-head reveal">
             <div className="section-head__text">
-              <p className="eyebrow">How We Work</p>
-              <h2 className="section-title">Four steps, no surprises</h2>
+              <p className="eyebrow">چگونه کار می‌کنیم</p>
+              <h2 className="section-title">چهار گام، بدون غافلگیری</h2>
             </div>
           </div>
 
@@ -66,14 +66,14 @@ export default function Services() {
             <Building size={30} />
           </div>
           <div className="cta-band__text">
-            <h2 className="cta-band__title">Ready to Find Your Perfect Property?</h2>
+            <h2 className="cta-band__title">آماده‌اید ملک ایده‌آل‌تان را پیدا کنید؟</h2>
             <p className="cta-band__lead">
-              Let our experts guide you to the right home or investment.
+              کارشناسان ما شما را به خانه یا سرمایه‌گذاری درست هدایت می‌کنند.
             </p>
           </div>
           <div className="cta-band__action">
             <Link to="/contact" className="btn btn--dark">
-              Get in Touch <ArrowRight size={15} />
+              تماس بگیرید <ArrowRight size={15} />
             </Link>
           </div>
         </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { NavLink, useLocation } from 'react-router-dom'
 import Logo from './Logo.jsx'
+import { fa } from '../utils/fa.js'
 import { CONTACT, NAV_LINKS } from '../data/site.js'
 import { ArrowRight, Mail, Phone } from './icons.jsx'
 
@@ -42,7 +43,7 @@ export default function Header() {
         <div className="container site-header__inner">
           <Logo />
 
-          <nav className="site-nav" aria-label="Primary">
+          <nav className="site-nav" aria-label="منوی اصلی">
             {NAV_LINKS.map((link) => (
               <NavLink
                 key={link.to}
@@ -67,7 +68,7 @@ export default function Header() {
               className="nav-toggle"
               aria-expanded={open}
               aria-controls="mobile-menu"
-              aria-label={open ? 'Close menu' : 'Open menu'}
+              aria-label={open ? 'بستن منو' : 'بازکردن منو'}
               onClick={() => setOpen((value) => !value)}
             >
               <span className="nav-toggle__bars">
@@ -84,7 +85,7 @@ export default function Header() {
         className={`mobile-menu${open ? ' is-open' : ''}`}
         aria-hidden={!open}
       >
-        <nav className="mobile-menu__nav" aria-label="Mobile">
+        <nav className="mobile-menu__nav" aria-label="منوی موبایل">
           {NAV_LINKS.map((link, index) => (
             <NavLink
               key={link.to}
@@ -95,7 +96,7 @@ export default function Header() {
                 `mobile-menu__link${isActive ? ' is-active' : ''}`
               }
             >
-              <span>{String(index + 1).padStart(2, '0')}</span>
+              <span>{fa(index + 1).padStart(2, '۰')}</span>
               {link.label}
             </NavLink>
           ))}
@@ -114,7 +115,7 @@ export default function Header() {
             className="btn btn--light"
             style={{ marginTop: 8 }}
           >
-            Book a consultation <ArrowRight size={15} />
+            رزرو مشاوره <ArrowRight size={15} />
           </NavLink>
         </div>
       </div>

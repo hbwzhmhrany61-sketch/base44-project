@@ -82,7 +82,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(100deg, rgba(6, 12, 24, 0.8) 0%, rgba(6, 12, 24, 0.46) 36%, rgba(6, 12, 24, 0.06) 66%, rgba(6, 12, 24, 0.34) 100%),
+  background: linear-gradient(260deg, rgba(6, 12, 24, 0.8) 0%, rgba(6, 12, 24, 0.46) 36%, rgba(6, 12, 24, 0.06) 66%, rgba(6, 12, 24, 0.34) 100%),
     linear-gradient(to top, rgba(6, 12, 24, 0.56) 0%, rgba(6, 12, 24, 0) 44%);
 }
 
@@ -229,7 +229,7 @@
   position: absolute;
   inset: 0;
   background: var(--gold-2);
-  transform-origin: left;
+  transform-origin: right;
   animation: heroLoad 1.5s var(--ease) infinite;
 }
 
@@ -279,7 +279,7 @@
 }
 
 .search-field + .search-field {
-  border-left: 1px solid rgba(10, 17, 31, 0.1);
+  border-inline-start: 1px solid rgba(10, 17, 31, 0.1);
 }
 
 .search-field__label {
@@ -292,13 +292,14 @@
 
 .search-field select {
   width: 100%;
-  padding: 0 22px 0 0;
+  padding: 0;
+  padding-inline-start: 22px;
   border: 0;
   border-radius: 0;
   background-color: transparent;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5L6 8L9.5 4.5' fill='none' stroke='%230A111F' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: right 4px center;
+  background-position: left 4px center;
   background-size: 11px;
   font-size: 0.9rem;
   color: var(--navy);
@@ -312,7 +313,7 @@
 }
 
 .search-bar__submit {
-  margin-left: 10px;
+  margin-inline-start: 10px;
   padding: 1.2rem 1.75rem;
   border-radius: 14px;
 }
@@ -338,7 +339,7 @@
 }
 
 .trust__item + .trust__item {
-  border-left: 1px solid var(--line-inv);
+  border-inline-start: 1px solid var(--line-inv);
 }
 
 .trust__item svg {
@@ -453,7 +454,7 @@
 
 .about__badge {
   position: absolute;
-  left: -34px;
+  inset-inline-start: -34px;
   bottom: -22px;
   display: grid;
   place-items: center;
@@ -519,11 +520,11 @@
   content: '';
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   bottom: 70px;
   width: 64px;
   pointer-events: none;
-  background: linear-gradient(90deg, rgba(10, 17, 31, 0), rgba(10, 17, 31, 0.94));
+  background: linear-gradient(270deg, rgba(10, 17, 31, 0), rgba(10, 17, 31, 0.94));
 }
 
 .featured__rail {
@@ -626,7 +627,7 @@
 
 .property-card__type {
   position: absolute;
-  left: 14px;
+  inset-inline-start: 14px;
   bottom: 14px;
   padding: 0.4rem 0.7rem;
   border-radius: 999px;
@@ -643,7 +644,7 @@
 .property-card__fav {
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   z-index: 2;
   display: grid;
   place-items: center;
@@ -735,7 +736,7 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   border-top: 1px solid var(--line);
-  border-left: 1px solid var(--line);
+  border-inline-start: 1px solid var(--line);
 }
 
 .service {
@@ -744,7 +745,7 @@
   flex-direction: column;
   gap: 12px;
   padding: clamp(26px, 3vw, 40px);
-  border-right: 1px solid var(--line);
+  border-inline-end: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
   transition: background 0.5s var(--ease);
 }
@@ -776,7 +777,7 @@
   padding-top: 10px;
   color: var(--gold);
   opacity: 0;
-  transform: translateX(-6px);
+  transform: translateX(6px);
   transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
 }
 
@@ -820,7 +821,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, rgba(10, 17, 31, 0.15) 0%, rgba(10, 17, 31, 0.05) 60%, rgba(10, 17, 31, 0.65) 100%);
+  background: linear-gradient(270deg, rgba(10, 17, 31, 0.15) 0%, rgba(10, 17, 31, 0.05) 60%, rgba(10, 17, 31, 0.65) 100%);
 }
 
 .why__panel {
@@ -921,8 +922,7 @@
 
 .member__links {
   position: absolute;
-  left: 0;
-  right: 0;
+  inset-inline: 0;
   bottom: 0;
   display: flex;
   justify-content: center;
@@ -1099,7 +1099,7 @@
   }
 
   .trust__item:nth-child(3) {
-    border-left: 0;
+    border-inline-start: 0;
   }
 }
 
@@ -1119,11 +1119,11 @@
   }
 
   .search-field + .search-field {
-    border-left: 0;
+    border-inline-start: 0;
   }
 
   .search-field:nth-child(even) {
-    border-left: 1px solid rgba(10, 17, 31, 0.1);
+    border-inline-start: 1px solid rgba(10, 17, 31, 0.1);
   }
 
   .search-field:nth-child(n + 3) {

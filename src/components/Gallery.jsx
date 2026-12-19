@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { fa } from '../utils/fa.js'
 import { ArrowLeft, ArrowRight, Close, Expand } from './icons.jsx'
 
 export default function Gallery({ images, title }) {
@@ -38,17 +39,17 @@ export default function Gallery({ images, title }) {
           type="button"
           className="gallery__main"
           onClick={() => setIndex(0)}
-          aria-label={`Open photo gallery for ${title}`}
+          aria-label={`بازکردن گالری تصاویر ${title}`}
         >
           <img
             src={images[0]}
-            alt={`${title} — main view`}
+            alt={`${title} — نمای اصلی`}
             width="1200"
             height="800"
             fetchpriority="high"
           />
           <span className="gallery__more">
-            <Expand size={15} /> View all photos
+            <Expand size={15} /> مشاهده همه تصاویر
           </span>
         </button>
 
@@ -58,18 +59,18 @@ export default function Gallery({ images, title }) {
             type="button"
             className="gallery__thumb"
             onClick={() => setIndex(position + 1)}
-            aria-label={`Open photo ${position + 2} of ${images.length}`}
+            aria-label={`بازکردن تصویر ${position + 2} از ${images.length}`}
           >
             <img
               src={src}
-              alt={`${title} — view ${position + 2}`}
+              alt={`${title} — نمای ${position + 2}`}
               width="600"
               height="400"
               loading="lazy"
               decoding="async"
             />
             {position === 1 && images.length > 3 && (
-              <span className="gallery__more">+{images.length - 3}</span>
+              <span className="gallery__more">+{fa(images.length - 3)}</span>
             )}
           </button>
         ))}
@@ -80,19 +81,19 @@ export default function Gallery({ images, title }) {
           className="lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${title} photo viewer`}
+          aria-label={`نمایشگر تصاویر ${title}`}
         >
           <div className="lightbox__bar">
             <span>{title}</span>
-            <span>
-              {index + 1} / {images.length}
+            <span dir="ltr">
+              {fa(index + 1)} / {fa(images.length)}
             </span>
             <button
               ref={closeRef}
               type="button"
               className="lightbox__close"
               onClick={() => setIndex(null)}
-              aria-label="Close photo viewer"
+              aria-label="بستن نمایشگر تصاویر"
             >
               <Close size={18} />
             </button>
@@ -103,16 +104,16 @@ export default function Gallery({ images, title }) {
               type="button"
               className="lightbox__nav lightbox__nav--prev"
               onClick={() => step(-1)}
-              aria-label="Previous photo"
+              aria-label="تصویر قبلی"
             >
               <ArrowLeft size={18} />
             </button>
-            <img src={images[index]} alt={`${title} — view ${index + 1}`} />
+            <img src={images[index]} alt={`${title} — نمای ${index + 1}`} />
             <button
               type="button"
               className="lightbox__nav lightbox__nav--next"
               onClick={() => step(1)}
-              aria-label="Next photo"
+              aria-label="تصویر بعدی"
             >
               <ArrowRight size={18} />
             </button>
@@ -125,7 +126,7 @@ export default function Gallery({ images, title }) {
                 type="button"
                 className={position === index ? 'is-active' : ''}
                 onClick={() => setIndex(position)}
-                aria-label={`Show photo ${position + 1}`}
+                aria-label={`نمایش تصویر ${position + 1}`}
                 aria-current={position === index}
               >
                 <img src={src} alt="" />

@@ -22,22 +22,23 @@ function Svg({ size = 18, children, ...props }) {
   )
 }
 
+// `icon-arrow` lets the RTL stylesheet mirror the arrows (see base.css).
 export const ArrowRight = (props) => (
-  <Svg {...props}>
+  <Svg className="icon-arrow" {...props}>
     <path d="M4 12h15" />
     <path d="M13.5 6.5 19 12l-5.5 5.5" />
   </Svg>
 )
 
 export const ArrowLeft = (props) => (
-  <Svg {...props}>
+  <Svg className="icon-arrow" {...props}>
     <path d="M20 12H5" />
     <path d="M10.5 6.5 5 12l5.5 5.5" />
   </Svg>
 )
 
 export const ArrowUpRight = (props) => (
-  <Svg {...props}>
+  <Svg className="icon-arrow" {...props}>
     <path d="M7 17 17 7" />
     <path d="M8.5 7H17v8.5" />
   </Svg>

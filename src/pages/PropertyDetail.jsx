@@ -7,6 +7,7 @@ import PropertyCard from '../components/PropertyCard.jsx'
 import { getProperty, getSimilar } from '../data/properties.js'
 import { getAgent } from '../data/site.js'
 import { useFavorites } from '../context/FavoritesContext.jsx'
+import { fa } from '../utils/fa.js'
 import {
   Area,
   ArrowRight,
@@ -30,14 +31,14 @@ export default function PropertyDetail() {
     return (
       <div className="page-hero">
         <div className="container page-hero__inner">
-          <p className="eyebrow">Not found</p>
-          <h1 className="page-hero__title">This property is no longer listed</h1>
+          <p className="eyebrow">یافت نشد</p>
+          <h1 className="page-hero__title">این ملک دیگر در فهرست نیست</h1>
           <p className="page-hero__lead">
-            The home you were looking for may have been sold or withdrawn. Explore the current
-            collection instead.
+            خانه‌ای که دنبالش بودید ممکن است فروخته یا از فهرست خارج شده باشد. مجموعه فعلی را
+            ببینید.
           </p>
           <Link to="/properties" className="btn btn--light" style={{ marginTop: 12 }}>
-            Back to properties <ArrowRight size={15} />
+            بازگشت به املاک <ArrowRight size={15} />
           </Link>
         </div>
       </div>
@@ -61,10 +62,10 @@ export default function PropertyDetail() {
         </div>
 
         <div className="container">
-          <nav className="breadcrumb" aria-label="Breadcrumb">
-            <Link to="/">Home</Link>
+          <nav className="breadcrumb" aria-label="مسیر صفحه">
+            <Link to="/">خانه</Link>
             <span aria-hidden="true">/</span>
-            <Link to="/properties">Properties</Link>
+            <Link to="/properties">املاک</Link>
             <span aria-hidden="true">/</span>
             <span aria-current="page">{property.name}</span>
           </nav>
@@ -79,7 +80,7 @@ export default function PropertyDetail() {
                 <span>
                   <Building size={14} /> {property.type}
                 </span>
-                <span>Built {property.year}</span>
+                <span>ساخته‌شده در {fa(property.year)}</span>
               </div>
             </div>
 
@@ -92,7 +93,7 @@ export default function PropertyDetail() {
                 onClick={() => toggle(property.id)}
               >
                 <Heart size={16} filled={saved} />
-                {saved ? 'Saved' : 'Save'}
+                {saved ? 'ذخیره‌شده' : 'ذخیره'}
               </button>
             </div>
           </div>
@@ -108,35 +109,35 @@ export default function PropertyDetail() {
               <div className="spec">
                 <Bed size={22} />
                 <div>
-                  <p className="spec__value">{property.beds}</p>
-                  <p className="spec__label">Bedrooms</p>
+                  <p className="spec__value">{fa(property.beds)}</p>
+                  <p className="spec__label">خواب</p>
                 </div>
               </div>
               <div className="spec">
                 <Bath size={22} />
                 <div>
-                  <p className="spec__value">{property.baths}</p>
-                  <p className="spec__label">Bathrooms</p>
+                  <p className="spec__value">{fa(property.baths)}</p>
+                  <p className="spec__label">سرویس</p>
                 </div>
               </div>
               <div className="spec">
                 <Area size={22} />
                 <div>
-                  <p className="spec__value">{property.sqft.toLocaleString('en-US')}</p>
-                  <p className="spec__label">Square feet</p>
+                  <p className="spec__value">{fa(property.sqft)}</p>
+                  <p className="spec__label">فوت مربع</p>
                 </div>
               </div>
               <div className="spec">
                 <Building size={22} />
                 <div>
                   <p className="spec__value">{property.lot}</p>
-                  <p className="spec__label">Lot</p>
+                  <p className="spec__label">زمین</p>
                 </div>
               </div>
             </div>
 
             <section className="block">
-              <h2 className="block__title">About this property</h2>
+              <h2 className="block__title">درباره این ملک</h2>
               <div className="block__text">
                 <p>{property.summary}</p>
                 {property.description.map((paragraph) => (
@@ -146,7 +147,7 @@ export default function PropertyDetail() {
             </section>
 
             <section className="block">
-              <h2 className="block__title">Key features</h2>
+              <h2 className="block__title">ویژگی‌های کلیدی</h2>
               <ul className="feature-list">
                 {property.features.map((feature) => (
                   <li key={feature}>
@@ -157,7 +158,7 @@ export default function PropertyDetail() {
             </section>
 
             <section className="block">
-              <h2 className="block__title">Amenities</h2>
+              <h2 className="block__title">امکانات</h2>
               <ul className="amenities">
                 {property.amenities.map((amenity) => (
                   <li key={amenity}>{amenity}</li>
@@ -187,7 +188,7 @@ export default function PropertyDetail() {
                 <a href={telHref}>
                   <Phone size={15} /> {agent.phone}
                 </a>
-                <a href={`mailto:${agent.email}`}>
+                <a href={`mailto:${agent.email}`} dir="ltr">
                   <Mail size={15} /> {agent.email}
                 </a>
               </div>
@@ -198,19 +199,19 @@ export default function PropertyDetail() {
                   className="btn btn--dark btn--block"
                   onClick={() => setModal('contact')}
                 >
-                  Contact agent
+                  تماس با مشاور
                 </button>
                 <button
                   type="button"
                   className="btn btn--outline btn--block"
                   onClick={() => setModal('viewing')}
                 >
-                  Schedule a viewing
+                  درخواست بازدید
                 </button>
               </div>
 
               <p className="side-note">
-                Reference {property.id.slice(0, 8).toUpperCase()} · Viewings by appointment
+                کد ملک {property.id.slice(0, 8).toUpperCase()} · بازدید با هماهنگی قبلی
               </p>
             </div>
           </aside>
@@ -219,13 +220,13 @@ export default function PropertyDetail() {
         <section className="similar" aria-labelledby="similar-title">
           <div className="section-head">
             <div className="section-head__text">
-              <p className="eyebrow">You may also like</p>
+              <p className="eyebrow">شاید بپسندید</p>
               <h2 className="section-title" id="similar-title">
-                Similar properties
+                املاک مشابه
               </h2>
             </div>
             <Link to="/properties" className="text-link">
-              View all <ArrowRight size={14} />
+              مشاهده همه <ArrowRight size={14} />
             </Link>
           </div>
 
@@ -245,14 +246,16 @@ export default function PropertyDetail() {
       <div className="mobile-bar">
         <div className="mobile-bar__price">
           <strong>{property.priceLabel}</strong>
-          <span>{property.beds} bd · {property.baths} ba · {property.sqft.toLocaleString('en-US')} sq ft</span>
+          <span>
+            {fa(property.beds)} خواب · {fa(property.baths)} سرویس · {fa(property.sqft)} فوت مربع
+          </span>
         </div>
         <div className="mobile-bar__actions">
           <button
             type="button"
             className="icon-btn"
             aria-pressed={saved}
-            aria-label={saved ? 'Remove from saved' : 'Save property'}
+            aria-label={saved ? 'حذف از ذخیره‌ها' : 'ذخیره ملک'}
             onClick={() => toggle(property.id)}
           >
             <Heart size={17} filled={saved} />
@@ -262,7 +265,7 @@ export default function PropertyDetail() {
             className="btn btn--dark btn--sm"
             onClick={() => setModal('contact')}
           >
-            Contact agent
+            تماس با مشاور
           </button>
         </div>
       </div>
@@ -270,8 +273,8 @@ export default function PropertyDetail() {
       <Modal
         open={modal === 'contact'}
         onClose={() => setModal(null)}
-        title={`Enquire about ${property.name}`}
-        lead={`${agent.name} handles this property and will reply within one business day.`}
+        title={`پرسش درباره ${property.name}`}
+        lead={`${agent.name} این ملک را مدیریت می‌کند و ظرف یک روز کاری پاسخ می‌دهد.`}
       >
         <InquiryForm mode="contact" subject={property.name} />
       </Modal>
@@ -279,8 +282,8 @@ export default function PropertyDetail() {
       <Modal
         open={modal === 'viewing'}
         onClose={() => setModal(null)}
-        title="Schedule a viewing"
-        lead={`Private viewings of ${property.name} are arranged around your schedule.`}
+        title="درخواست بازدید"
+        lead={`بازدید خصوصی از ${property.name} با برنامه شما هماهنگ می‌شود.`}
       >
         <InquiryForm mode="viewing" subject={property.name} />
       </Modal>

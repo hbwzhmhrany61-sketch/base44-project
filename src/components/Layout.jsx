@@ -16,7 +16,7 @@ export default function Layout() {
   return (
     <>
       <a className="skip-link" href="#main">
-        Skip to content
+        پرش به محتوا
       </a>
       <Header />
       <main id="main">

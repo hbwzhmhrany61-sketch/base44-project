@@ -2,16 +2,17 @@ import { useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import PropertyCard from '../components/PropertyCard.jsx'
 import { CITIES, PRICE_RANGES, PROPERTY_TYPES, properties } from '../data/properties.js'
+import { fa } from '../utils/fa.js'
 import { Close, Search } from '../components/icons.jsx'
 
 const BED_OPTIONS = ['1', '2', '3', '4', '5']
 const BATH_OPTIONS = ['1', '2', '3', '4', '5']
 
 const SORTS = [
-  { id: 'featured', label: 'Featured first' },
-  { id: 'price-asc', label: 'Price: low to high' },
-  { id: 'price-desc', label: 'Price: high to low' },
-  { id: 'size-desc', label: 'Largest first' },
+  { id: 'featured', label: 'منتخب‌ها ابتدا' },
+  { id: 'price-asc', label: 'ارزان‌ترین' },
+  { id: 'price-desc', label: 'گران‌ترین' },
+  { id: 'size-desc', label: 'بزرگ‌ترین' },
 ]
 
 export default function Properties() {
@@ -72,9 +73,9 @@ export default function Properties() {
       key: 'price',
       label: PRICE_RANGES.find((item) => item.id === filters.price)?.label ?? filters.price,
     },
-    filters.beds && { key: 'beds', label: `${filters.beds}+ beds` },
-    filters.baths && { key: 'baths', label: `${filters.baths}+ baths` },
-    filters.q && { key: 'q', label: `“${filters.q}”` },
+    filters.beds && { key: 'beds', label: `${fa(filters.beds)}+ خواب` },
+    filters.baths && { key: 'baths', label: `${fa(filters.baths)}+ سرویس` },
+    filters.q && { key: 'q', label: `«${filters.q}»` },
   ].filter(Boolean)
 
   return (
@@ -90,11 +91,11 @@ export default function Properties() {
           />
         </div>
         <div className="container page-hero__inner">
-          <p className="eyebrow">The Collection</p>
-          <h1 className="page-hero__title">Properties</h1>
+          <p className="eyebrow">مجموعه</p>
+          <h1 className="page-hero__title">املاک</h1>
           <p className="page-hero__lead">
-            Eight exceptional homes, each chosen for architecture, position and lasting value.
-            Refine the collection to find the one that fits.
+            هشت خانه استثنایی، هر یک برگزیده برای معماری، موقعیت و ارزش پایدار. مجموعه را
+            محدود کنید تا همان یکی را پیدا کنید که مناسب شماست.
           </p>
         </div>
       </div>
@@ -105,7 +106,7 @@ export default function Properties() {
             <div className="filter-bar__grid">
               <div className="field field--search">
                 <label className="field__label" htmlFor="filter-q">
-                  Search
+                  جست‌وجو
                 </label>
                 <div className="field__wrap">
                   <Search size={16} />
@@ -114,21 +115,21 @@ export default function Properties() {
                     type="search"
                     value={filters.q}
                     onChange={(event) => setFilter('q', event.target.value)}
-                    placeholder="Name or location"
+                    placeholder="نام یا موقعیت"
                   />
                 </div>
               </div>
 
               <div className="field">
                 <label className="field__label" htmlFor="filter-location">
-                  Location
+                  موقعیت
                 </label>
                 <select
                   id="filter-location"
                   value={filters.location}
                   onChange={(event) => setFilter('location', event.target.value)}
                 >
-                  <option value="">Any location</option>
+                  <option value="">همه موقعیت‌ها</option>
                   {CITIES.map((city) => (
                     <option key={city} value={city}>
                       {city}
@@ -139,14 +140,14 @@ export default function Properties() {
 
               <div className="field">
                 <label className="field__label" htmlFor="filter-type">
-                  Type
+                  نوع
                 </label>
                 <select
                   id="filter-type"
                   value={filters.type}
                   onChange={(event) => setFilter('type', event.target.value)}
                 >
-                  <option value="">Any type</option>
+                  <option value="">همه انواع</option>
                   {PROPERTY_TYPES.map((type) => (
                     <option key={type} value={type}>
                       {type}
@@ -157,14 +158,14 @@ export default function Properties() {
 
               <div className="field">
                 <label className="field__label" htmlFor="filter-price">
-                  Price
+                  قیمت
                 </label>
                 <select
                   id="filter-price"
                   value={filters.price}
                   onChange={(event) => setFilter('price', event.target.value)}
                 >
-                  <option value="">Any price</option>
+                  <option value="">همه قیمت‌ها</option>
                   {PRICE_RANGES.map((range) => (
                     <option key={range.id} value={range.id}>
                       {range.label}
@@ -175,17 +176,17 @@ export default function Properties() {
 
               <div className="field">
                 <label className="field__label" htmlFor="filter-beds">
-                  Beds
+                  خواب
                 </label>
                 <select
                   id="filter-beds"
                   value={filters.beds}
                   onChange={(event) => setFilter('beds', event.target.value)}
                 >
-                  <option value="">Any</option>
+                  <option value="">هر تعداد</option>
                   {BED_OPTIONS.map((value) => (
                     <option key={value} value={value}>
-                      {value}+
+                      {fa(value)}+
                     </option>
                   ))}
                 </select>
@@ -193,17 +194,17 @@ export default function Properties() {
 
               <div className="field">
                 <label className="field__label" htmlFor="filter-baths">
-                  Baths
+                  سرویس
                 </label>
                 <select
                   id="filter-baths"
                   value={filters.baths}
                   onChange={(event) => setFilter('baths', event.target.value)}
                 >
-                  <option value="">Any</option>
+                  <option value="">هر تعداد</option>
                   {BATH_OPTIONS.map((value) => (
                     <option key={value} value={value}>
-                      {value}+
+                      {fa(value)}+
                     </option>
                   ))}
                 </select>
@@ -211,7 +212,7 @@ export default function Properties() {
 
               <div className="field">
                 <label className="field__label" htmlFor="filter-sort">
-                  Sort by
+                  مرتب‌سازی
                 </label>
                 <select
                   id="filter-sort"
@@ -230,7 +231,7 @@ export default function Properties() {
 
           <div className="results-head">
             <p className="results-count">
-              <strong>{results.length}</strong> {results.length === 1 ? 'property' : 'properties'}
+              <strong>{fa(results.length)}</strong> ملک
             </p>
 
             {activeChips.length > 0 && (
@@ -241,14 +242,14 @@ export default function Properties() {
                     <button
                       type="button"
                       onClick={() => setFilter(chip.key, '')}
-                      aria-label={`Remove ${chip.label} filter`}
+                      aria-label={`حذف فیلتر ${chip.label}`}
                     >
                       <Close size={12} />
                     </button>
                   </span>
                 ))}
                 <button type="button" className="text-link" onClick={clearAll}>
-                  Clear all
+                  پاک کردن همه
                 </button>
               </div>
             )}
@@ -268,13 +269,13 @@ export default function Properties() {
           ) : (
             <div className="empty-state">
               <Search size={30} />
-              <h3>No properties match those filters</h3>
+              <h3>هیچ ملکی با این فیلترها مطابقت ندارد</h3>
               <p>
-                Try widening the price range or removing a location — or tell us what you are
-                looking for and we will search off-market.
+                بازه قیمت را گسترده‌تر کنید یا یک موقعیت را بردارید — یا بگویید به دنبال چه
+                هستید تا خارج از بازار برایتان جست‌وجو کنیم.
               </p>
               <button type="button" className="btn btn--outline" onClick={clearAll}>
-                Clear filters
+                پاک کردن فیلترها
               </button>
             </div>
           )}
