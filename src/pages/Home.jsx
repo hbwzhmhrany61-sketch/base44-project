@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import Hero from '../components/Hero.jsx'
 import SearchBar from '../components/SearchBar.jsx'
 import FeaturedRail from '../components/FeaturedRail.jsx'
 import TeamCard from '../components/TeamCard.jsx'
@@ -17,41 +18,7 @@ const FEATURED = properties.filter((property) => property.featured)
 export default function Home() {
   return (
     <>
-      <section className="hero" aria-labelledby="hero-title">
-        <div className="hero__bg">
-          <img
-            src="/images/hero.jpg"
-            alt="Modern glass villa at blue hour with an infinity pool reflecting the evening sky"
-            width="1920"
-            height="1080"
-            fetchpriority="high"
-          />
-        </div>
-        <div className="hero__veil" aria-hidden="true" />
-
-        <div className="hero__inner">
-          <div className="hero__text">
-            <p className="eyebrow hero__eyebrow">Luxury Real Estate</p>
-            <h1 className="hero__title" id="hero-title">
-              Discover Exceptional
-              <br />
-              Homes &amp; Investments
-            </h1>
-            <p className="hero__lead">
-              Premium properties in prime locations. Find your dream home or the perfect
-              investment with confidence.
-            </p>
-            <div className="hero__actions">
-              <Link to="/properties" className="btn btn--light">
-                Explore Properties <ArrowRight size={15} />
-              </Link>
-              <Link to="/contact" className="btn btn--ghost">
-                Speak to an advisor
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+      <Hero />
 
       <div className="container hero-search">
         <SearchBar />

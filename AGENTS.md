@@ -38,6 +38,13 @@ volume on container start (`npm install --no-package-lock`), so after editing
 - Team portraits: `TEAM[].image` is `null`, so `TeamCard` renders a monogram
   fallback. Drop portrait files into `public/images/team/` and set the path to
   switch to photography.
+- The homepage hero is a scroll-scrubbed video (`public/videos/hero-scrub.mp4`,
+  wired in `src/components/Hero.jsx` + `src/hooks/useHeroScrub.js`). It is
+  encoded all-intra — a keyframe on every frame — which is what makes seeking
+  smooth; re-encode any replacement the same way (`-g 1 -keyint_min 1
+  -sc_threshold 0`, H.264, yuv420p, faststart, no audio, ~624px wide) and keep
+  `public/images/hero-video-poster.jpg` as its first frame. `hero.jpg` is the
+  reduced-motion / video-failure fallback.
 - Images live in `public/images`; `hero.jpg` is pre-compressed to ~2000px wide.
   Generated property imagery is 1264×848.
 - `vite.config.js` sets `server.allowedHosts: true` for the development server
